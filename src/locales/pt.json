@@ -1,0 +1,86 @@
+{
+  "app": {
+    "title": "VpsGuardian",
+    "subtitle": "Hub de servidores"
+  },
+  "common": {
+    "add": "Adicionar",
+    "cancel": "Cancelar",
+    "save": "Salvar",
+    "remove": "Remover",
+    "test": "Testar conexão",
+    "back": "Voltar",
+    "loading": "Carregando…",
+    "retry": "Tentar novamente",
+    "unlock": "Desbloquear",
+    "confirm": "Confirmar"
+  },
+  "vault": {
+    "createTitle": "Criar cofre",
+    "createSubtitle": "Defina uma senha-mestra para criptografar as credenciais dos servidores. Esta senha não pode ser recuperada.",
+    "unlockTitle": "Desbloquear cofre",
+    "unlockSubtitle": "Informe a senha-mestra para acessar as credenciais.",
+    "masterPassword": "Senha-mestra",
+    "confirmPassword": "Confirmar senha",
+    "passwordMismatch": "As senhas não conferem.",
+    "passwordTooShort": "A senha deve ter pelo menos 8 caracteres.",
+    "wrongPassword": "Senha incorreta.",
+    "create": "Criar cofre"
+  },
+  "servers": {
+    "title": "Servidores",
+    "empty": "Nenhum servidor cadastrado.",
+    "emptyHint": "Clique em \"Adicionar\" para conectar à sua primeira VPS.",
+    "addServer": "Adicionar servidor",
+    "label": "Apelido",
+    "labelPlaceholder": "minha-vps",
+    "host": "Endereço (IP ou hostname)",
+    "hostPlaceholder": "192.168.1.10",
+    "port": "Porta SSH",
+    "username": "Usuário",
+    "usernamePlaceholder": "root",
+    "authMethod": "Autenticação",
+    "authPassword": "Senha",
+    "authKey": "Chave privada",
+    "password": "Senha",
+    "keyPath": "Caminho da chave privada",
+    "keyPassphrase": "Senha da chave (opcional)",
+    "connectionOk": "Conexão bem-sucedida",
+    "connectionFailed": "Falha ao conectar",
+    "confirmRemove": "Remover este servidor?",
+    "online": "Online",
+    "offline": "Offline",
+    "checking": "Verificando…"
+  },
+  "dashboard": {
+    "system": "Sistema",
+    "hostname": "Hostname",
+    "os": "Sistema operacional",
+    "kernel": "Kernel",
+    "uptime": "Tempo ligado",
+    "cpu": "CPU",
+    "cpuUsage": "Uso de CPU",
+    "cores": "Núcleos",
+    "load": "Load Average",
+    "memory": "Memória",
+    "ramUsage": "Uso de RAM",
+    "swapUsage": "Uso de Swap",
+    "disks": "Discos",
+    "used": "usado",
+    "of": "de",
+    "free": "livre",
+    "noData": "Sem dados",
+    "refreshing": "Atualizando…",
+    "lastUpdate": "Atualizado há {seconds}s"
+  },
+  "errors": {
+    "generic": "Algo deu errado",
+    "vaultLocked": "Cofre bloqueado"
+  },
+  "time": {
+    "days": "{n}d",
+    "hours": "{n}h",
+    "minutes": "{n}min",
+    "seconds": "{n}s"
+  }
+}

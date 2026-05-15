@@ -1,0 +1,86 @@
+{
+  "app": {
+    "title": "VpsGuardian",
+    "subtitle": "Server hub"
+  },
+  "common": {
+    "add": "Add",
+    "cancel": "Cancel",
+    "save": "Save",
+    "remove": "Remove",
+    "test": "Test connection",
+    "back": "Back",
+    "loading": "Loading…",
+    "retry": "Retry",
+    "unlock": "Unlock",
+    "confirm": "Confirm"
+  },
+  "vault": {
+    "createTitle": "Create vault",
+    "createSubtitle": "Set a master password to encrypt server credentials. This password cannot be recovered.",
+    "unlockTitle": "Unlock vault",
+    "unlockSubtitle": "Enter the master password to access credentials.",
+    "masterPassword": "Master password",
+    "confirmPassword": "Confirm password",
+    "passwordMismatch": "Passwords do not match.",
+    "passwordTooShort": "Password must be at least 8 characters.",
+    "wrongPassword": "Wrong password.",
+    "create": "Create vault"
+  },
+  "servers": {
+    "title": "Servers",
+    "empty": "No servers configured.",
+    "emptyHint": "Click \"Add\" to connect to your first VPS.",
+    "addServer": "Add server",
+    "label": "Label",
+    "labelPlaceholder": "my-vps",
+    "host": "Host (IP or hostname)",
+    "hostPlaceholder": "192.168.1.10",
+    "port": "SSH port",
+    "username": "Username",
+    "usernamePlaceholder": "root",
+    "authMethod": "Authentication",
+    "authPassword": "Password",
+    "authKey": "Private key",
+    "password": "Password",
+    "keyPath": "Private key path",
+    "keyPassphrase": "Key passphrase (optional)",
+    "connectionOk": "Connection successful",
+    "connectionFailed": "Connection failed",
+    "confirmRemove": "Remove this server?",
+    "online": "Online",
+    "offline": "Offline",
+    "checking": "Checking…"
+  },
+  "dashboard": {
+    "system": "System",
+    "hostname": "Hostname",
+    "os": "Operating system",
+    "kernel": "Kernel",
+    "uptime": "Uptime",
+    "cpu": "CPU",
+    "cpuUsage": "CPU usage",
+    "cores": "Cores",
+    "load": "Load Average",
+    "memory": "Memory",
+    "ramUsage": "RAM usage",
+    "swapUsage": "Swap usage",
+    "disks": "Disks",
+    "used": "used",
+    "of": "of",
+    "free": "free",
+    "noData": "No data",
+    "refreshing": "Refreshing…",
+    "lastUpdate": "Updated {seconds}s ago"
+  },
+  "errors": {
+    "generic": "Something went wrong",
+    "vaultLocked": "Vault locked"
+  },
+  "time": {
+    "days": "{n}d",
+    "hours": "{n}h",
+    "minutes": "{n}min",
+    "seconds": "{n}s"
+  }
+}
