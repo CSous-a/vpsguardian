@@ -58,7 +58,7 @@ async function submit() {
       <form class="stack" @submit.prevent="submit">
         <div>
           <label>{{ t("servers.label") }}</label>
-          <input v-model="form.label" :placeholder="t('servers.labelPlaceholder')" />
+          <input v-model="form.label" :placeholder="t('servers.labelPlaceholder')"  />
         </div>
 
         <div class="grid-2">

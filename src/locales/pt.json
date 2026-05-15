@@ -71,7 +71,8 @@
     "free": "livre",
     "noData": "Sem dados",
     "refreshing": "Atualizando…",
-    "lastUpdate": "Atualizado há {seconds}s"
+    "lastUpdate": "Atualizado há {seconds}s",
+    "paused": "Pausado"
   },
   "errors": {
     "generic": "Algo deu errado",

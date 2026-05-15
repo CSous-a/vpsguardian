@@ -71,7 +71,8 @@
     "free": "free",
     "noData": "No data",
     "refreshing": "Refreshing…",
-    "lastUpdate": "Updated {seconds}s ago"
+    "lastUpdate": "Updated {seconds}s ago",
+    "paused": "Paused"
   },
   "errors": {
     "generic": "Something went wrong",

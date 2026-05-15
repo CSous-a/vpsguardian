@@ -17,9 +17,26 @@ const snapshot = ref(null);
 const error = ref(null);
 const lastUpdate = ref(null);
 const now = ref(Date.now());
+const isActive = ref(isWindowActive());
 
 let pollTimer = null;
 let clockTimer = null;
+let pollInFlight = false;
+
+function isWindowActive() {
+  return document.hasFocus() && document.visibilityState !== "hidden";
+}
+
+function onActivityChange() {
+  const next = isWindowActive();
+  if (next && !isActive.value) {
+    // Voltou ao foco — atualiza imediato em vez de esperar o próximo tick.
+    isActive.value = true;
+    poll();
+  } else {
+    isActive.value = next;
+  }
+}
 
 async function loadOnce() {
   try {
@@ -37,12 +54,16 @@ async function loadOnce() {
 }
 
 async function poll() {
+  if (!isActive.value || pollInFlight) return;
+  pollInFlight = true;
   try {
     snapshot.value = await invoke("fetch_metrics", { id: props.id });
     error.value = null;
     lastUpdate.value = Date.now();
   } catch (e) {
     error.value = String(e);
+  } finally {
+    pollInFlight = false;
   }
 }
 
@@ -51,11 +72,17 @@ onMounted(async () => {
   await loadOnce();
   pollTimer = setInterval(poll, 2000);
   clockTimer = setInterval(() => (now.value = Date.now()), 1000);
+  window.addEventListener("focus", onActivityChange);
+  window.addEventListener("blur", onActivityChange);
+  document.addEventListener("visibilitychange", onActivityChange);
 });
 
 onBeforeUnmount(() => {
   if (pollTimer) clearInterval(pollTimer);
   if (clockTimer) clearInterval(clockTimer);
+  window.removeEventListener("focus", onActivityChange);
+  window.removeEventListener("blur", onActivityChange);
+  document.removeEventListener("visibilitychange", onActivityChange);
 });
 
 const server = computed(() => servers.findById(props.id));
@@ -91,9 +118,14 @@ const updatedAgo = computed(() => {
           {{ server?.label || t("dashboard.system") }}
         </h2>
       </div>
-      <span v-if="updatedAgo != null" class="subtitle">
-        {{ t("dashboard.lastUpdate", { seconds: updatedAgo }) }}
-      </span>
+      <div class="row" style="gap: 0.5rem">
+        <span v-if="!isActive" class="paused-badge">
+          ⏸ {{ t("dashboard.paused") }}
+        </span>
+        <span v-if="updatedAgo != null" class="subtitle">
+          {{ t("dashboard.lastUpdate", { seconds: updatedAgo }) }}
+        </span>
+      </div>
     </div>
 
     <p v-if="error" class="error">{{ error }}</p>
@@ -194,5 +226,14 @@ const updatedAgo = computed(() => {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
   gap: 0.75rem;
+}
+
+.paused-badge {
+  font-size: 0.75rem;
+  padding: 0.25rem 0.55rem;
+  border-radius: 999px;
+  background: var(--bg-elev-2);
+  color: var(--warn);
+  border: 1px solid var(--border);
 }
 </style>
